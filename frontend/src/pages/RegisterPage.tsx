@@ -187,7 +187,7 @@ export const RegisterPage = () => {
                 <UserIcon className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                 <input
                   required
-                  placeholder="Sudhansh Shelar"
+                  placeholder="Name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   className="w-full rounded-xl border border-slate-200 py-2 pl-10 pr-3 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
