@@ -1,3 +1,5 @@
+Vercel Deployed URL : https://event-booking-rouge-beta.vercel.app/login
+
 # EventBook — Event Ticket Booking System
 
 A full-stack Event Ticket Booking System built with Test-Driven Development (TDD), SOLID design principles, and a modern React + Tailwind CSS interface.
