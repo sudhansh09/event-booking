@@ -58,7 +58,7 @@ export class EventController {
   update = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const payload = updateEventSchema.parse(req.body);
-      const event = await this.eventService.updateEvent(req.params.id, payload);
+      const event = await this.eventService.updateEvent(String(req.params.id), payload);
       res.status(200).json(event);
     } catch (err) {
       next(err);
@@ -67,7 +67,7 @@ export class EventController {
 
   delete = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      await this.eventService.deleteEvent(req.params.id);
+      await this.eventService.deleteEvent(String(req.params.id));
       res.status(204).send();
     } catch (err) {
       next(err);
@@ -77,7 +77,7 @@ export class EventController {
   addSeats = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const { seats } = z.object({ seats: z.number().int().min(1) }).parse(req.body);
-      const event = await this.eventService.addSeats(req.params.id, seats);
+      const event = await this.eventService.addSeats(String(req.params.id), seats);
       res.status(200).json(event);
     } catch (err) {
       next(err);

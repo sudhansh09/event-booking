@@ -12,7 +12,7 @@ export class BookingController {
       const { tickets } = z.object({ tickets: z.number() }).parse(req.body);
       const booking = await this.bookingService.bookTickets(
         req.user!.userId,
-        req.params.id,
+        String(req.params.id),
         tickets
       );
       res.status(201).json(booking);
@@ -38,7 +38,7 @@ export class BookingController {
     try {
       const booking = await this.bookingService.cancelBooking(
         req.user!.userId,
-        req.params.id
+        String(req.params.id)
       );
       res.status(200).json(booking);
     } catch (err) {
